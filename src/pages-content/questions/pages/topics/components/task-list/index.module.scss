@@ -1,0 +1,68 @@
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filterBtn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid #d0d0d0;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.filterBtn:hover {
+  background-color: #f5f5f5;
+}
+
+.filterBtnActive {
+  background-color: #ef3124;
+  border-color: #ef3124;
+  color: #fff;
+}
+
+.filterBtnActive:hover {
+  background-color: #c9281f;
+}
+
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.title {
+  flex: 1 1 calc(33.33% - 12px);
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+
+.title:hover {
+  background-color: #e0e0e0;
+}
+
+.complexity {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+}
+
+.easy {
+  color: #047604;
+}
+
+.medium {
+  color: #dfad03;
+}
+
+.hard {
+  color: #bf0000;
+}

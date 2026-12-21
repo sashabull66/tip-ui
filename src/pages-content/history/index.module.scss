@@ -1,0 +1,88 @@
+.page {
+  width: 100%;
+}
+
+.form {
+  width: 100%;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #f5f5f5;
+}
+
+.nameRow {
+  max-width: 400px;
+}
+
+.blocksGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.extraFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.allMediumBanner {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 12px;
+  background-color: #e3f2fd;
+  border: 1px solid #1565c0;
+  color: #0d47a1;
+  font-size: 14px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.btnRow {
+  display: flex;
+  gap: 8px;
+}
+
+.toggleBtn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid #d0d0d0;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.toggleBtn:hover {
+  background-color: #f0f0f0;
+}
+
+.toggleBtnPositive {
+  background-color: #e8f5e9;
+  border-color: #2e7d32;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.toggleBtnNegative {
+  background-color: #fdecea;
+  border-color: #c62828;
+  color: #c62828;
+  font-weight: 600;
+}
+
+.feedbackSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .feedbackSection {
+    grid-template-columns: 1fr;
+  }
+
+  .extraFields {
+    grid-template-columns: 1fr;
+  }
+}

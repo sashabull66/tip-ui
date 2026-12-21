@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "title": "Two sum",
+    "description": "Необходимо реализовать функцию, которая находит два индекса в массиве чисел, сумма значений по которым равна заданному числу target.\nГарантируется, что ровно одно такое решение существует. Порядок индексов не важен.",
+    "task": "const twoSum = function (nums, target) {\n // ...\n};\n\nconsole.log(twoSum([2,7,11,15], 9)) // [0,1]\nconsole.log(twoSum([3,2,4], 6)) // [1,2]\nconsole.log(twoSum([3,3], 6)) // [0,1]",
+    "solution": "const twoSum = function (nums, target) {\n  const map = {};\n\n  for (let i = 0; i < nums.length; i++) {\n    const diff = target - nums[i];\n\n    if (map[diff]) { // Такая проверка не будет работать, если индекс = 0\n      return [map[diff], i];\n    } else {\n      map[nums[i]] = i;\n    }\n  }\n\n  return [];\n};\n\nconsole.log(twoSum([2, 7, 11, 15], 9)); // [0,1]\nconsole.log(twoSum([3, 2, 4], 6)); // [1,2]\nconsole.log(twoSum([3, 3], 6)); // [0,1]\n\n// Альтернативное решение:\n\nconst twoSum = function (nums, target) {\n  const map = new Map();\n\n  for (let i = 0; i < nums.length; i++) {\n    const diff = target - nums[i];\n\n    if (map.has(diff)) {\n      return [map.get(diff), i]\n    } else {\n      map.set(nums[i], i)\n    }\n  }\n\n  return [];\n};",
+    "explanation": "Классическая задача на использование хэш-таблицы (объекта или Map) для оптимизации поиска пары чисел.\n\nПри линейном проходе по массиву можно сохранить в памяти уже просмотренные элементы и для каждого нового элемента вычислять target - current. Если эта разность уже есть в хэш-таблице, значит найдена нужная пара.\n\nЗадача проверяет базовые навыки алгоритмического мышления, знание структур данных и умение применять эффективные решения вместо наивного перебора.",
+    "complexity": "easy"
+  },
+  {
+    "id": 2,
+    "title": "Debounce",
+    "description": "Кандидату предлагается реализовать функцию debounce(fn, delay), которая откладывает вызов переданной функции fn до тех пор, пока не пройдёт delay миллисекунд с момента последнего вызова.",
+    "task": "function debounce(fn, delay) {\n  // ...\n}\n\nconst debounced = debounce(() => console.log('fire'), 500);\ndebounced();\ndebounced();\ndebounced(); // Только этот вызов сработает, через 500 мс после последнего",
+    "explanation": "Функция debounce полезна для ограничения частоты вызовов функций. Каждый раз при вызове создаётся новый таймер, а предыдущий очищается. Это позволяет отложить выполнение до момента, когда вызовов больше не будет (например, после остановки ввода).",
+    "solution": "function debounce(fn, delay) {\n  let timerId;\n\n  return function (...args) {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => {\n      fn.apply(this, args);\n    }, delay);\n  };\n}",
+    "complexity": "medium"
+  },
+  {
+    "id": 3,
+    "title": "PromiseAll",
+    "description": "Нужно реализовать аналог Promise.all, который принимает массив промисов (или значений) и возвращает промис, который резолвится, когда все исходные промисы завершатся. Если хотя бы один — отклоняется, результат тоже отклоняется.",
+    "task": "function promiseAll(promises) {\n  // ...\n}\n\npromiseAll([\n  Promise.resolve(1),\n  2,\n  Promise.resolve(3)\n]).then(console.log); // [1, 2, 3]",
+    "explanation": "promiseAll должен запускать все промисы параллельно, собирать результаты по индексу и резолвиться, когда все завершатся. Важно — если один из промисов упал, весь результат тоже должен упасть. Также нужно обработать пустой массив.",
+    "solution": "function promiseAll(promises) {\n  return new Promise((resolve, reject) => {\n    const results = [];\n    let completed = 0;\n\n    promises.forEach((p, i) => {\n      Promise.resolve(p)\n        .then((res) => {\n          results[i] = res;\n          completed++;\n          if (completed === promises.length) {\n            resolve(results);\n          }\n        })\n        .catch(reject);\n    });\n\n    if (promises.length === 0) {\n      resolve([]);\n    }\n  });\n}",
+    "complexity": "hard"
+  },
+  {
+    "id": 1757335358417,
+    "title": "Обход дерева",
+    "description": "Необходимо обойти дерево и посчитать сумму всех value",
+    "task": "const treeSearch = (tree) => {\n  // ...\n};\n\nconsole.log(\n  treeSearch({\n    value: 1,\n    children: [\n      {\n        value: 2,\n        children: [\n          {\n            value: 5,\n            children: [\n              { value: 6 },\n              { value: 7, children: [{ value: 8 }, { value: 9 }] },\n            ],\n          },\n        ],\n      },\n      {\n        value: 3,\n        children: [{ value: 10 }],\n      },\n      {\n        value: 4,\n      },\n    ],\n  })\n);",
+    "solution": "// В глубину\nconst DFS = (tree) => {\n  let res = 0;\n\n  const recursive = (node) => {\n    if (node?.value) {\n      res += node.value;\n    }\n    if (node?.children) {\n      node.children.forEach((chl) => {\n        recursive(chl);\n      });\n    }\n  };\n\n  recursive(tree);\n  return res;\n};\n\n\n// Если нужно в ширину\n\nconst BFS = (tree) => {\n  let res = 0;\n  const queue = [];\n\n  queue.push(tree);\n\n  while (queue.length) {\n    const node = queue.shift();\n\n    if (node?.value) res += node.value;\n    if (node?.children) {\n      node.children.forEach((chl) => {\n        queue.push(chl);\n      });\n    }\n  }\n\n  return res;\n};",
+    "explanation": "Есть несколько способов решить:\n\n- Поиск в глубину (Depth-first search, **DFS**) - рекурсия\n\n- Поиск в ширину (Breadth-first search, **BFS**) - цикл",
+    "complexity": "easy"
+  },
+  {
+    "id": 1744100030,
+    "title": "Curry",
+    "description": "Реализуйте функцию curry, которая преобразует функцию с несколькими аргументами в цепочку вызовов. Функция должна поддерживать передачу аргументов как по одному, так и группами.",
+    "task": "function curry(fn) {\n  // ...\n}\n\nconst add = (a, b, c) => a + b + c;\nconst curriedAdd = curry(add);\n\nconsole.log(curriedAdd(1)(2)(3));  // 6\nconsole.log(curriedAdd(1, 2)(3));  // 6\nconsole.log(curriedAdd(1)(2, 3));  // 6\nconsole.log(curriedAdd(1, 2, 3));  // 6",
+    "solution": "function curry(fn) {\n  return function curried(...args) {\n    if (args.length >= fn.length) {\n      return fn.apply(this, args);\n    }\n    return function (...args2) {\n      return curried.apply(this, args.concat(args2));\n    };\n  };\n}\n\nconst add = (a, b, c) => a + b + c;\nconst curriedAdd = curry(add);\n\nconsole.log(curriedAdd(1)(2)(3));  // 6\nconsole.log(curriedAdd(1, 2)(3));  // 6\nconsole.log(curriedAdd(1)(2, 3));  // 6\nconsole.log(curriedAdd(1, 2, 3));  // 6\n\n// Пример частичного применения:\nconst add10 = curriedAdd(10);\nconsole.log(add10(5)(1)); // 16",
+    "explanation": "fn.length — количество ожидаемых аргументов функции. Если накопленных аргументов достаточно — вызываем оригинальную функцию. Иначе — возвращаем новую функцию, которая принимает оставшиеся аргументы и рекурсивно продолжает накапливать через concat.\n\ncurry полезен для частичного применения (partial application): заранее зафиксировать часть аргументов и получить специализированную функцию.",
+    "complexity": "medium"
+  },
+  {
+    "id": 1744100031,
+    "title": "Memoize",
+    "description": "Реализуйте функцию memoize, которая кэширует результаты вызова переданной функции. При повторном вызове с теми же аргументами — возвращает значение из кэша без выполнения функции.",
+    "task": "function memoize(fn) {\n  // ...\n}\n\nlet callCount = 0;\nconst expensive = (n) => {\n  callCount++;\n  return n * 2;\n};\n\nconst memoized = memoize(expensive);\n\nconsole.log(memoized(5));  // 10\nconsole.log(memoized(5));  // 10 (из кэша)\nconsole.log(memoized(3));  // 6\nconsole.log(callCount);    // 2 — функция вызвалась только дважды",
+    "solution": "function memoize(fn) {\n  const cache = new Map();\n\n  return function (...args) {\n    const key = JSON.stringify(args);\n\n    if (cache.has(key)) {\n      return cache.get(key);\n    }\n\n    const result = fn.apply(this, args);\n    cache.set(key, result);\n    return result;\n  };\n}\n\nlet callCount = 0;\nconst expensive = (n) => { callCount++; return n * 2; };\nconst memoized = memoize(expensive);\n\nconsole.log(memoized(5));  // 10\nconsole.log(memoized(5));  // 10 (из кэша)\nconsole.log(memoized(3));  // 6\nconsole.log(callCount);    // 2\n\n// Ограничение JSON.stringify как ключа:\n// не работает с функциями, Symbol и объектами с циклическими ссылками",
+    "explanation": "JSON.stringify(args) — простой способ создать ключ кэша из массива аргументов. Ограничение: не работает корректно с объектами, содержащими функции или циклические ссылки. Для сложных случаев можно использовать WeakMap по первому аргументу-объекту.\n\nmemoize применяется только для чистых функций (без побочных эффектов). При мемоизации нечистых функций кэш может вернуть устаревший результат.",
+    "complexity": "easy"
+  },
+  {
+    "id": 1744100032,
+    "title": "Flatten",
+    "description": "Реализуйте функцию flatten, которая разворачивает вложенный массив произвольной глубины в плоский. Реализуйте минимум двумя способами: рекурсивно и итеративно.",
+    "task": "function flatten(arr) {\n  // ...\n}\n\nconsole.log(flatten([1, [2, 3], [4, [5, [6]]]]));  // [1, 2, 3, 4, 5, 6]\nconsole.log(flatten([1, [2, [3, [4]]]]));           // [1, 2, 3, 4]\nconsole.log(flatten([1, 2, 3]));                    // [1, 2, 3]",
+    "solution": "// Способ 1: рекурсивно через reduce\nfunction flatten(arr) {\n  return arr.reduce((acc, item) =>\n    Array.isArray(item) ? acc.concat(flatten(item)) : acc.concat(item)\n  , []);\n}\n\n// Способ 2: встроенный flat\nfunction flatten(arr) {\n  return arr.flat(Infinity);\n}\n\n// Способ 3: итеративно через стек (без рекурсии — нет риска stack overflow)\nfunction flatten(arr) {\n  const stack = [...arr];\n  const result = [];\n\n  while (stack.length) {\n    const item = stack.pop();\n    if (Array.isArray(item)) {\n      stack.push(...item);\n    } else {\n      result.unshift(item);\n    }\n  }\n\n  return result;\n}\n\nconsole.log(flatten([1, [2, 3], [4, [5, [6]]]]));  // [1, 2, 3, 4, 5, 6]",
+    "explanation": "Рекурсивный подход: проходим по массиву — если элемент является массивом, рекурсивно разворачиваем его, иначе добавляем в результат.\n\nArray.flat(Infinity) — встроенный метод, принимает глубину разворачивания. Infinity разворачивает полностью.\n\nИтеративный подход со стеком избегает рекурсии и безопасен для очень глубоко вложенных структур (нет риска переполнения стека вызовов при большой глубине вложенности).",
+    "complexity": "easy"
+  }
+]

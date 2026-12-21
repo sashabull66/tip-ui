@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Контекст",
+    "description": "Необходимо проанализировать работу объекта shape, содержащего методы diameter и perimeter, реализованные через обычную и стрелочную функцию соответственно. Требуется объяснить, что будет выведено в консоль в каждом из трёх случаев вызова, и почему.",
+    "task": "const shape = {\n  radius: 10,\n  diameter() {\n    return this.radius * 2;\n  },\n  perimeter: () => 2 * Math.PI * this.radius,\n};\n\nconsole.log(shape.diameter()); //\nconst fn = shape.diameter;\nconsole.log(fn()); //\nconsole.log(shape.perimeter()); //",
+    "solution": "const shape = {\n  radius: 10,\n  diameter() {\n    return this.radius * 2;\n  },\n  perimeter: () => 2 * Math.PI * this.radius,\n};\n\nconsole.log(shape.diameter()); // 20\nconst fn = shape.diameter;\nconsole.log(fn()); // NaN\nconsole.log(shape.perimeter()); // NaN",
+    "explanation": "Метод diameter — обычная функция, поэтому при вызове shape.diameter() this указывает на shape, и результат — 20. Но при вызове через fn() контекст теряется, this.radius становится undefined, и возвращается NaN.\n\nМетод perimeter — стрелочная функция, не имеющая собственного this. Она берёт this из внешнего контекста, где radius отсутствует, поэтому результат — также NaN.\n\nЗадача проверяет понимание работы this в разных типах функций.",
+    "complexity": "easy"
+  },
+  {
+    "id": 2,
+    "title": "Область видимости",
+    "description": "Необходимо объяснить поведение вывода в консоль при выполнении кода, в котором используется переменная number, функция getNumber, и блочная область видимости с let.\n\nОсобое внимание следует уделить всплытию переменных и области видимости let.",
+    "task": "var number = 2;\n\nfunction getNumber() {\n\tconsole.log(number); //\n}\n\nfunction showNumber() {\n\tconsole.log(number); //\n    \n\tlet number = 5;\n\tgetNumber();\n}\n\nshowNumber();",
+    "solution": "var number = 2;\n\nfunction getNumber() {\n\tconsole.log(number); // 2\n}\n\nfunction showNumber() {\n\tconsole.log(number); // Reference Error\n    \n\tlet number = 5;\n\tgetNumber();\n}\n\nshowNumber();",
+    "explanation": "При вызове showNumber() сначала происходит вывод number, но переменная number внутри showNumber объявлена через let, и до момента инициализации она находится во временной мёртвой зоне. Поэтому console.log(number) в showNumber() вызывает ReferenceError.\n\nДо вызова getNumber() выполнение даже не дойдёт. А сама функция getNumber замыкает переменную number из глобальной области, поэтому при её вызове позже она бы вывела 2. Но до этого произойдёт ошибка в showNumber, и выполнение остановится.\n\nЗадача проверяет знание всплытия, временной мёртвой зоны let и замыканий.",
+    "complexity": "easy"
+  },
+  {
+    "id": 3,
+    "title": "Event loop",
+    "description": "Необходимо проанализировать порядок вывода в консоль. Задача направлена на понимание микро- и макрозадач в Event Loop.",
+    "task": "setTimeout(() => console.log(\"Timeout\"), 0);\n\nconst prom = new Promise((res, rej) => {\n\tconsole.log(\"Create promise\");\n});\n\nprom.then((res) => console.log(res))\n\nconsole.log(1);",
+    "solution": "setTimeout(() => console.log(\"Timeout\"), 0);\n\nconst prom = new Promise((res, rej) => {\n\tconsole.log(\"Create promise\");\n});\n\nprom.then((res) => console.log(res))\n\nconsole.log(1);\n\n// Create promise | 1 | Timeout",
+    "explanation": "Сначала синхронно выполняется код в конструкторе Promise, поэтому в консоль выводится 'Create promise'. Затем — console.log(1). Метод .then() добавляет микрозадачу, но промис не был завершён вызовом resolve, поэтому эта микрозадача не будет выполнена.\n\nsetTimeout(..., 0) ставит задачу в очередь макрозадач, но она сработает после основного потока и микрозадач (если бы они были).",
+    "complexity": "medium"
+  },
+  {
+    "id": 4,
+    "title": "Замыкание",
+    "description": "Необходимо проанализировать поведение функции counter, возвращающей объект с полем count и методами inc и dec. Требуется объяснить, как работает данная функция.",
+    "task": "const counter = () => {\n  let count = 0;\n\n  function inc() {\n    count++;\n  }\n\n  function dec() {\n    count--;\n  }\n\n  return {\n    count,\n    inc,\n    dec,\n  };\n};\n\nconst result = counter();\n\nresult.inc(); //\nresult.inc(); // \n\nconsole.log(result.count); //",
+    "solution": "const counter = () => {\n  let count = 0;\n\n  function inc() {\n    count++;\n  }\n\n  function dec() {\n    count--;\n  }\n\n  return {\n    count,\n    inc,\n    dec,\n  };\n};\n\nconst result = counter();\n\nresult.inc(); // 1\nresult.inc(); // 2 \n\nconsole.log(result.count); // 0",
+    "explanation": "Функция counter создаёт замкнутую переменную count и возвращает объект, в котором count передаётся как значение (а не ссылка). То есть result.count — это копия текущего значения переменной count на момент возврата объекта (то есть 0), и оно не обновляется при вызовах inc() и dec().\n\nМетоды inc() и dec() действительно изменяют внутреннюю переменную count, но result.count остаётся прежним. Чтобы получать актуальное значение count, нужно вернуть функцию или геттер.\n\nЗадача проверяет понимание замыканий и разницы между передачей по значению и доступом к актуальной переменной.",
+    "complexity": "medium"
+  },
+  {
+    "id": 5,
+    "title": "Hoisting",
+    "description": "Задача на проверку знания hoisting в JavaScript — как переменные, объявленные через var и let, ведут себя при обращении к ним до объявления.",
+    "task": "console.log(typeof a); // ?\nconsole.log(typeof b); // ?\n\nvar a = function () {};\nlet b = function () {};",
+    "solution": "console.log(typeof a); // ?\nconsole.log(typeof b); // ?\n\nvar a = function () {};\nlet b = function () {};",
+    "explanation": "Переменные, объявленные через var, поднимаются (hoisting) и инициализируются значением undefined, поэтому typeof a вернёт 'undefined'. Переменные, объявленные через let, тоже поднимаются, но не инициализируются — доступ к ним до строки объявления вызывает ошибку ReferenceError из-за временной мёртвой зоны (TDZ). Поэтому typeof b вызовет ошибку.",
+    "complexity": "easy"
+  },
+  {
+    "id": 1744100020,
+    "title": "Замыкание в цикле",
+    "description": "Что выведет этот код? Почему все таймеры выводят одинаковое значение? Предложите три разных способа исправить поведение.",
+    "task": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n// Вывод: ?",
+    "solution": "// Вывод: 3, 3, 3\n// var имеет функциональную область видимости — все три колбэка замкнуты\n// на одну переменную i. К моменту выполнения таймеров цикл завершился и i === 3.\n\n// Способ 1: заменить var на let (блочная область видимости)\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0); // 0, 1, 2\n}\n\n// Способ 2: IIFE — создать новую область видимости на каждой итерации\nfor (var i = 0; i < 3; i++) {\n  ((j) => {\n    setTimeout(() => console.log(j), 0); // 0, 1, 2\n  })(i);\n}\n\n// Способ 3: bind\nfor (var i = 0; i < 3; i++) {\n  setTimeout(console.log.bind(null, i), 0); // 0, 1, 2\n}",
+    "explanation": "var объявляет переменную в области видимости функции (или глобально), поэтому все три колбэка setTimeout замкнуты на одну общую переменную i. К моменту их выполнения (после завершения синхронного кода) цикл уже закончился и i === 3.\n\nlet создаёт новый binding для каждой итерации блока, поэтому каждый колбэк видит своё значение. IIFE решает задачу явным созданием новой области видимости через немедленно вызванную функцию.",
+    "complexity": "easy"
+  },
+  {
+    "id": 1744100021,
+    "title": "Цепочка прототипов",
+    "description": "Что выведет каждая строка? Объясните цепочку прототипов между dog, Dog и Animal. Где хранится метод speak — в самом объекте или в прототипе?",
+    "task": "function Animal(name) {\n  this.name = name;\n}\nAnimal.prototype.speak = function() {\n  return `${this.name} издаёт звук`;\n};\n\nfunction Dog(name) {\n  Animal.call(this, name);\n}\nDog.prototype = Object.create(Animal.prototype);\nDog.prototype.constructor = Dog;\nDog.prototype.speak = function() {\n  return `${this.name} лает`;\n};\n\nconst dog = new Dog('Рекс');\n\nconsole.log(dog.speak());                                   // ?\nconsole.log(dog instanceof Dog);                            // ?\nconsole.log(dog instanceof Animal);                         // ?\nconsole.log(dog.hasOwnProperty('name'));                    // ?\nconsole.log(dog.hasOwnProperty('speak'));                   // ?\nconsole.log(Object.getPrototypeOf(dog) === Dog.prototype);  // ?",
+    "solution": "console.log(dog.speak());                                   // 'Рекс лает'\nconsole.log(dog instanceof Dog);                            // true\nconsole.log(dog instanceof Animal);                         // true\nconsole.log(dog.hasOwnProperty('name'));                    // true  — установлено через Animal.call\nconsole.log(dog.hasOwnProperty('speak'));                   // false — speak находится в Dog.prototype\nconsole.log(Object.getPrototypeOf(dog) === Dog.prototype);  // true\n\n// Цепочка прототипов:\n// dog → Dog.prototype → Animal.prototype → Object.prototype → null",
+    "explanation": "name — собственное свойство dog (установлено через Animal.call). speak — метод на Dog.prototype, поэтому hasOwnProperty возвращает false.\n\ninstanceof проверяет цепочку прототипов: Dog.prototype и Animal.prototype оба присутствуют в цепочке dog, поэтому оба instanceof дают true.\n\nZачем Dog.prototype.constructor = Dog: Object.create перезаписывает свойство constructor, его нужно явно восстановить для корректной работы.",
+    "complexity": "medium"
+  },
+  {
+    "id": 1744100022,
+    "title": "Поверхностное и глубокое копирование",
+    "description": "Объясните поведение каждого способа копирования. Что произойдёт с вложенными объектами? Какие ограничения у каждого метода?",
+    "task": "const original = {\n  a: 1,\n  b: { c: 2 },\n  d: [3, 4],\n  fn: () => 'hello',\n  date: new Date(),\n};\n\nconst copy1 = Object.assign({}, original);\nconst copy2 = { ...original };\nconst copy3 = JSON.parse(JSON.stringify(original));\nconst copy4 = structuredClone(original);\n\ncopy1.b.c = 99;\nconsole.log(original.b.c); // ?\n\ncopy4.b.c = 42;\nconsole.log(original.b.c); // ?\n\nconsole.log(copy3.fn);   // ?\nconsole.log(copy3.date); // ?\nconsole.log(copy4.fn);   // ?",
+    "solution": "copy1.b.c = 99;\nconsole.log(original.b.c); // 99 — copy1 и original делят один вложенный объект (shallow copy)\n\ncopy4.b.c = 42;\nconsole.log(original.b.c); // 99 — structuredClone сделал глубокую копию, original не меняется\n\nconsole.log(copy3.fn);   // undefined — JSON.stringify не сериализует функции\nconsole.log(copy3.date); // строка вида '2024-01-01T...' — Date превращается в строку\nconsole.log(copy4.fn);   // ошибка — structuredClone не поддерживает функции\n\n// Итоговая таблица:\n// Object.assign / spread → shallow: вложенные объекты — ссылки, функции сохраняются\n// JSON.parse/stringify   → deep: теряет функции, Symbol, undefined, Date→string, Map/Set\n// structuredClone        → deep: поддерживает Date/Map/Set/RegExp, но не функции",
+    "explanation": "Object.assign и spread-оператор делают поверхностную (shallow) копию: примитивы копируются по значению, объекты и массивы — по ссылке. Изменение вложенного объекта затронет оригинал.\n\nJSON.parse(JSON.stringify()) делает глубокую копию, но теряет функции, undefined, Symbol, Date (→ строка), Map, Set.\n\nstructuredClone — современный стандарт глубокого копирования, корректно обрабатывает большинство типов, но не поддерживает функции.",
+    "complexity": "easy"
+  }
+]

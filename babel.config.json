@@ -1,0 +1,19 @@
+{
+  "presets": ["@babel/preset-typescript", "next/babel"],
+  "plugins": [
+    [
+      "prismjs",
+      {
+        "languages": ["javascript", "css", "markup", "json"],
+        "plugins": ["line-numbers"],
+        "theme": "coy",
+        "css": true
+      }
+    ]
+  ],
+  "env": {
+    "test": {
+      "plugins": ["@babel/plugin-transform-modules-commonjs"]
+    }
+  }
+}

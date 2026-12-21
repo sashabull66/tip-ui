@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "title": "Объеденение объектов",
+    "description": "Необходимо реализовать функцию объединения двух объектов с сохранением точных типов их свойств. Ожидается, что результат будет обладать типом, сочетающим свойства обоих исходных объектов без потери информации о типах.",
+    "task": "function mergeObjects (obj1, obj2) {\n    return {...obj1, ...obj2}\n}\n\nconst a = { foo: 123 };\nconst b = { bar: \"hello\" };\nconst c = mergeObjects(a, b);\n// Вывод должен быть следующим ---→ c: { foo: number; } & { bar: string; }",
+    "solution": "function mergeObjects<\n  Object1 extends object,\n  Object2 extends \n    { [Key in keyof Object2]: Key extends keyof Object1 ? never : Object2[Key] }\n> (obj1: Object1, obj2: Object2) {\n    return {...obj1, ...obj2}\n}\n\nconst a = { foo: 123 };\nconst b = { bar: \"hello\" };\nconst c = mergeObjects(a, b);\n// Вывод должен быть следующим ---→ c: { foo: number; } & { bar: string; }\n\n\n// Усложнение задания:\nconst d = mergeObjects({ a: 1 }, { a: 2, b: 3 });\n// Как задать поведение, чтобы при перекрытии ключей TS выдавал ошибку?",
+    "explanation": "На уровне JavaScript функция mergeObjects работает корректно — возвращает новый объект с объединёнными свойствами obj1 и obj2. Однако задача направлена на понимание типизации в TypeScript. Необходимо указать правильные дженерики, чтобы на выходе тип объекта c был вычислен как пересечение (&) свойств obj1 и obj2.",
+    "complexity": "medium"
+  }
+]

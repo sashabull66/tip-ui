@@ -1,0 +1,74 @@
+.scoreBlock {
+  display: grid;
+  grid-template-columns: 180px 200px 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.softWarning {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: #fff8e1;
+  border: 1px solid #f57f17;
+  color: #e65100;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.scoreBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.scoreBtn {
+  flex: 1;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid #d0d0d0;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.scoreBtn:hover {
+  background-color: #efefef;
+}
+
+.scoreBtnBad {
+  background-color: #fdecea;
+  border-color: #c62828;
+  color: #c62828;
+  font-weight: 600;
+}
+
+.scoreBtnMedium {
+  background-color: #fff8e1;
+  border-color: #f57f17;
+  color: #f57f17;
+  font-weight: 600;
+}
+
+.scoreBtnGood {
+  background-color: #e8f5e9;
+  border-color: #2e7d32;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .scoreBlock {
+    grid-template-columns: 1fr;
+  }
+}

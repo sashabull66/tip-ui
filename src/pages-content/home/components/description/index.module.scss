@@ -1,0 +1,18 @@
+.description {
+  display: flex;
+  width: 100%;
+  gap: 15px;
+}
+
+.block {
+  flex: 1;
+  display: flex;
+  align-self: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #e8e8e8;
+  border-radius: 30px;
+  padding: 45px;
+  height: 150px;
+  height: 150px;
+}

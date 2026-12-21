@@ -1,0 +1,19 @@
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.title {
+  flex: 1 1 calc(33.33% - 12px);
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.title:hover {
+  background-color: #e0e0e0;
+}
